@@ -31,8 +31,10 @@ jobs:
           mkdir -p app/assets
           cp assets/best.tflite app/assets/best.tflite
 
-      - name: Set app name and minSdk
+      - name: Set app name, minSdk and Kotlin/Java target fix
         run: |
+          # Some plugins compile Java for 11 and Kotlin for 17; don't fail on that mismatch
+          echo "kotlin.jvm.target.validation.mode=warning" >> app/android/gradle.properties
           cd app/android/app
           sed -i 's/android:label="aerial_detect"/android:label="Aerial Detect"/' src/main/AndroidManifest.xml
           if [ -f build.gradle.kts ]; then

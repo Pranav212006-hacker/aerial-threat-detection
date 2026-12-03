@@ -1,0 +1,19 @@
+name: aerial_detect
+description: Offline aerial object detection (YOLOv8n trained on VisDrone) running on-device with LiteRT.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  tflite_flutter: ^0.12.1
+  image_picker: ^1.1.2
+  image: ^4.2.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/best.tflite

@@ -37,10 +37,15 @@ jobs:
           echo "kotlin.jvm.target.validation.mode=warning" >> app/android/gradle.properties
           cd app/android/app
           sed -i 's/android:label="aerial_detect"/android:label="Aerial Detect"/' src/main/AndroidManifest.xml
+          # Skip the release lint check (it crashes on a plugin; not needed for this app)
           if [ -f build.gradle.kts ]; then
             sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 26/' build.gradle.kts
+            sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/' build.gradle.kts
+            grep -n -A4 "lint {" build.gradle.kts
           else
             sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 26/' build.gradle
+            sed -i '0,/^android {/s//android {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }/' build.gradle
+            grep -n -A4 "lint {" build.gradle
           fi
 
       - name: Build release APK
